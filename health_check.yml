@@ -1,0 +1,9 @@
+#巡检脚本
+
+- hosts: "{{ hosts }}"
+  gather_facts: no
+  tasks:
+  - name: mx-check
+    import_role:
+      name: health_check
+      tasks_from: mx-check

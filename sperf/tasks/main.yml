@@ -1,0 +1,34 @@
+- name: start sperf
+  script: >
+    client-sperf.py
+    --bandwidth "{{ bandwidth }}"
+    --iplist "{{ iplist }}"
+    --node_bandwidth "{{ node_bandwidth | default('') }}"
+    --time "{{ time | default('') }}"
+    --block_size "{{ block_size | default('') }}"
+    --isp "{{ isp | default('') }}"
+    --cross_region_rate "{{ cross_region_rate | default('') }}"
+    --safe_loss_rate "{{ safe_loss_rate | default('') }}"
+    --safe_retran "{{ safe_retran | default('') }}"
+    --safe_rtt "{{ safe_rtt | default('') }}"
+    --press_type "{{ press_type | default('') }}"
+    --network_status "{{ network_status | default('') }}"
+    --press_status "{{ press_status | default('') }}"
+    --congestion "{{ congestion | default('') }}"
+    --server_mode "{{ server_mode | default('') }}"
+    --same_province "{{ same_province | default('') }}"
+    --greedy_mode "{{ greedy_mode | default('') }}"
+    --log "{{ log | default('') }}"
+  args: 
+    executable: python2
+  register: result
+
+
+
+- name: set status
+  set_fact:
+    recruit: "{{ (result.stdout | from_json) if result.stdout else [] }}"
+
+- name: debug recruit
+  debug:
+    var: recruit

@@ -1,0 +1,15 @@
+- name:  play hd-report-x86.py
+  script: hd-report-x86.py
+  args: 
+    executable: python2
+  register: result
+
+
+- name: set status
+  set_fact:
+    recruit: "{{ (result.stdout | from_json) if result.stdout else [] }}"
+
+- name: debug recruit
+  debug:
+    var: recruit
+

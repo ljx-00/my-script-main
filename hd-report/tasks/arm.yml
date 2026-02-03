@@ -1,0 +1,15 @@
+- name:  play hd-report-arm.py
+  script: hd-report-arm.py
+  args: 
+    executable: python3
+  register: result
+
+
+- name: set status
+  set_fact:
+    recruit: "{{ (result.stdout | from_json) if result.stdout else [] }}"
+
+- name: debug recruit
+  debug:
+    var: recruit
+

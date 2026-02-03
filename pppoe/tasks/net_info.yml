@@ -1,0 +1,13 @@
+- name: check net type
+  script: "net_info.sh"
+  register: net
+
+- name: set status
+  set_stats:
+    data:
+      recruit: "{{ net.stdout | from_json }}"
+  register: set_stats_result
+
+- name: show interface_list stats
+  debug:
+    msg: "recruit: {{ set_stats_result.ansible_stats.data.recruit }}"

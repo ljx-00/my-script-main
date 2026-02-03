@@ -1,0 +1,10 @@
+#压测服务
+
+- hosts: "{{ hosts }}"
+  gather_facts: no
+  tasks:
+
+  - name: start sperf
+    import_role:
+      name: sperf
+      tasks_from: main

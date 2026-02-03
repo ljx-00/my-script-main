@@ -1,0 +1,13 @@
+- name: run mx-check
+  script: mx-check.py
+  args:
+    executable: python2
+  register: result
+
+- name: parse JSON into variable
+  set_fact:
+    recruit: "{{ result.stdout | from_json }}"
+
+- name: debug recruit
+  debug:
+    var: recruit  

@@ -1,0 +1,10 @@
+#net类型检查
+
+- hosts: "{{ hosts }}"
+  gather_facts: no
+  tasks:
+
+  - name: check net status
+    import_role:
+      name: pppoe
+      tasks_from: net_info

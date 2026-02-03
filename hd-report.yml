@@ -1,0 +1,17 @@
+#扫描脚本
+
+- hosts: "{{ hosts }}"
+  gather_facts: no
+  tasks:
+
+  - name: X86 Hardware scanning
+    import_role:
+      name: hd-report
+      tasks_from: x86
+    tags: x86
+
+  - name: ARM Hardware scanning
+    import_role:
+      name: hd-report
+      tasks_from: arm
+    tags: arm
